@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Student Management System dashboard for managing student records, marks, and grades." />
+  <title>Student Management System</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero__content">
+        <div class="brand">
+          <div class="brand__mark" aria-hidden="true">SM</div>
+          <div>
+            <p class="eyebrow">University Dashboard</p>
+            <h1>Student Management System</h1>
+            <p class="hero__subtitle">Manage student records, monitor performance, and keep data saved with localStorage.</p>
+          </div>
+        </div>
+      </div>
+      <div class="hero__visual" aria-hidden="true">
+        <div class="hero-card hero-card--primary">
+          <span>Academic Overview</span>
+          <strong>Modern, responsive, and efficient</strong>
+        </div>
+        <div class="hero-card hero-card--secondary">
+          <span>Live Storage</span>
+          <strong>Updates persist after refresh</strong>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats-grid" aria-label="Student statistics">
+        <article class="stat-card">
+          <p>Total Students</p>
+          <h2 id="totalStudents">0</h2>
+        </article>
+        <article class="stat-card">
+          <p>Average Marks</p>
+          <h2 id="averageMarks">0.0</h2>
+        </article>
+        <article class="stat-card">
+          <p>Highest Marks</p>
+          <h2 id="highestMarks">0</h2>
+        </article>
+        <article class="stat-card">
+          <p>Lowest Marks</p>
+          <h2 id="lowestMarks">0</h2>
+        </article>
+      </section>
+
+      <section class="panel-grid">
+        <section class="panel form-panel" aria-labelledby="formTitle">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Add or Edit</p>
+              <h3 id="formTitle">Student Form</h3>
+            </div>
+            <span class="panel__badge" id="formModeBadge">Create mode</span>
+          </div>
+
+          <form id="studentForm" novalidate>
+            <input type="hidden" id="studentId" />
+            <div class="form-grid">
+              <label>
+                <span>Student Name</span>
+                <input type="text" id="studentName" placeholder="Enter student name" />
+              </label>
+              <label>
+                <span>Roll Number</span>
+                <input type="text" id="rollNumber" placeholder="Enter roll number" />
+              </label>
+              <label>
+                <span>Department</span>
+                <select id="department">
+                  <option value="">Select department</option>
+                  <option value="Computer">Computer</option>
+                  <option value="IT">IT</option>
+                  <option value="Mechanical">Mechanical</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Civil">Civil</option>
+                </select>
+              </label>
+              <label>
+                <span>Year</span>
+                <select id="year">
+                  <option value="">Select year</option>
+                  <option value="1">1st Year</option>
+                  <option value="2">2nd Year</option>
+                  <option value="3">3rd Year</option>
+                  <option value="4">4th Year</option>
+                </select>
+              </label>
+              <label>
+                <span>Marks</span>
+                <input type="number" id="marks" min="0" max="100" placeholder="0 - 100" />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn--primary">Add Student</button>
+              <button type="button" class="btn btn--ghost" id="clearBtn">Clear</button>
+            </div>
+            <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <section class="panel control-panel" aria-labelledby="controlsTitle">
+          <div class="panel__header">
+            <div>
+              <p class="eyebrow">Find & Organize</p>
+              <h3 id="controlsTitle">Search, Filter, Sort</h3>
+            </div>
+          </div>
+
+          <div class="controls-grid">
+            <label>
+              <span>Search by name or roll number</span>
+              <input type="search" id="searchInput" placeholder="Search students" />
+            </label>
+            <label>
+              <span>Department filter</span>
+              <select id="departmentFilter">
+                <option value="all">All Departments</option>
+                <option value="Computer">Computer</option>
+                <option value="IT">IT</option>
+                <option value="Mechanical">Mechanical</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Civil">Civil</option>
+              </select>
+            </label>
+            <label>
+              <span>Sort by</span>
+              <select id="sortBy">
+                <option value="recent">Recently added</option>
+                <option value="marks-desc">Marks: High to Low</option>
+                <option value="marks-asc">Marks: Low to High</option>
+                <option value="name-asc">Name: A to Z</option>
+                <option value="name-desc">Name: Z to A</option>
+              </select>
+            </label>
+          </div>
+        </section>
+      </section>
+
+      <section class="panel table-panel" aria-labelledby="tableTitle">
+        <div class="panel__header">
+          <div>
+            <p class="eyebrow">Records</p>
+            <h3 id="tableTitle">Student Table</h3>
+          </div>
+          <span class="panel__badge" id="tableCount">0 records</span>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Roll No</th>
+                <th>Department</th>
+                <th>Year</th>
+                <th>Marks</th>
+                <th>Grade</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="studentTableBody"></tbody>
+          </table>
+          <div class="empty-state" id="emptyState">
+            <h4>No student records yet</h4>
+            <p>Add a student to see statistics, grades, and the full management workflow.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
